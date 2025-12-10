@@ -1,6 +1,13 @@
 from pathlib import Path
 
 
+def calculate_area(c1, c2) -> float:
+    """Givens the coordinates of two corners of a rectangle, calculates its area."""
+    width = abs(c2[0] - c1[0]) + 1
+    height = abs(c2[1] - c1[1]) + 1
+    return width * height
+
+
 def main():
     tiles: list[str] = []
     with Path("day9/input.txt").open() as f:
@@ -21,15 +28,8 @@ def main():
     print(max_area)
 
 
-def __main__():
+if __name__ == "__main__":
     main()
-
-
-def calculate_area(c1, c2) -> float:
-    """Givens the coordinates of two corners of a rectangle, calculates its area."""
-    width = abs(c2[0] - c1[0]) + 1
-    height = abs(c2[1] - c1[1]) + 1
-    return width * height
 
 
 def test_calculate_area():

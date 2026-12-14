@@ -35,7 +35,7 @@ def check_if_in_circuits(box_index: int, circuits: list[set[int]]) -> bool:
 
 def main():
     boxes: list[str] = []
-    with (Path(__file__).resolve().parents[1] / "inputs" / "p8.txt").open() as f:
+    with (Path(__file__).resolve().parents[2] / "inputs" / "p8.txt").open() as f:
         for line in f:
             boxes.append(line.strip())
 

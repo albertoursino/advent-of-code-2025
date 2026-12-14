@@ -10,7 +10,7 @@ def calculate_area(c1, c2) -> float:
 
 def main():
     tiles: list[str] = []
-    with (Path(__file__).resolve().parents[1] / "inputs" / "p9.txt").open() as f:
+    with (Path(__file__).resolve().parents[2] / "inputs" / "p9.txt").open() as f:
         for line in f:
             tiles.append(line.strip())
 

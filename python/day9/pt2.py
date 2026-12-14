@@ -3,10 +3,10 @@ import bisect
 
 from tqdm import tqdm
 
-from sol9_pt1 import calculate_area
+from pt1 import calculate_area
 
 tiles: list[str] = []
-with (Path(__file__).resolve().parents[1] / "inputs" / "p9.txt").open() as f:
+with (Path(__file__).resolve().parents[2] / "inputs" / "p9.txt").open() as f:
     for line in f:
         tiles.append(line.strip())
 

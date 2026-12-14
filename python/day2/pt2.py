@@ -1,7 +1,7 @@
 from pathlib import Path
 
 
-with (Path(__file__).resolve().parents[1] / "inputs" / "p2.txt").open() as file:
+with (Path(__file__).resolve().parents[2] / "inputs" / "p2.txt").open() as file:
     content = file.read()
 
 ranges = content.split(",")
@@ -10,9 +10,11 @@ result = 0
 
 
 def is_invalid_id(id: str) -> bool:
-    mid = int(len(id) / 2)
-    if id[:mid] == id[mid:]:
-        return True
+    for i in range(1, len(id)):
+        to_check = id[:i]
+        counts = id.count(to_check)
+        if counts == len(id) / len(to_check):
+            return True
     return False
 
 

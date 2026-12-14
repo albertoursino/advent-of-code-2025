@@ -2,7 +2,7 @@ from pathlib import Path
 
 
 result = 0
-with (Path(__file__).resolve().parents[1] / "inputs" / "p3.txt").open() as file:
+with (Path(__file__).resolve().parents[2] / "inputs" / "p3.txt").open() as file:
     for line in file:
         line = line.strip()
         max_j = 0

@@ -1,7 +1,7 @@
 from pathlib import Path
 
 rows: list[str] = []
-with (Path(__file__).resolve().parents[1] / "inputs" / "p7.txt").open() as f:
+with (Path(__file__).resolve().parents[2] / "inputs" / "p7.txt").open() as f:
     for line in f:
         rows.append(line.strip())
 

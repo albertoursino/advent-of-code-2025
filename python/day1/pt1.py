@@ -3,7 +3,7 @@ from pathlib import Path
 
 password = 0
 actual_number = 50
-with (Path(__file__).resolve().parents[1] / "inputs" / "p1.txt").open() as file:
+with (Path(__file__).resolve().parents[2] / "inputs" / "p1.txt").open() as file:
     for line in file:
         line = line.strip()
         d = line[:1]

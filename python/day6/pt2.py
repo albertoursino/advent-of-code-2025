@@ -1,7 +1,7 @@
 from pathlib import Path
 
 content = []
-with (Path(__file__).resolve().parents[1] / "inputs" / "p6.txt").open() as f:
+with (Path(__file__).resolve().parents[2] / "inputs" / "p6.txt").open() as f:
     for line in f:
         content.append([x for x in line])
 

@@ -1,4 +1,4 @@
-from sol1_utils import pass_from_zero
+from utils import pass_from_zero
 
 
 def test_pass_from_zero():

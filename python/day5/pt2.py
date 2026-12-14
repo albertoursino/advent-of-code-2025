@@ -2,7 +2,7 @@ from pathlib import Path
 
 
 ranges = []
-with (Path(__file__).resolve().parents[1] / "inputs" / "p5.txt").open() as f:
+with (Path(__file__).resolve().parents[2] / "inputs" / "p5.txt").open() as f:
     check = False
     for line in f:
         line = line.strip()

@@ -1,9 +1,9 @@
 from pathlib import Path
 
-from sol8_pt1 import check_if_in_circuits, compute_euclidean_distance, merge_circuits
+from pt1 import check_if_in_circuits, compute_euclidean_distance, merge_circuits
 
 boxes: list[str] = []
-with (Path(__file__).resolve().parents[1] / "inputs" / "p8.txt").open() as f:
+with (Path(__file__).resolve().parents[2] / "inputs" / "p8.txt").open() as f:
     for line in f:
         boxes.append(line.strip())
 

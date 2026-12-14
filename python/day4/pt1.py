@@ -3,7 +3,7 @@ from pathlib import Path
 
 wall = []
 
-with (Path(__file__).resolve().parents[1] / "inputs" / "p5.txt").open() as f:
+with (Path(__file__).resolve().parents[2] / "inputs" / "p5.txt").open() as f:
     for line in f:
         wall.append([x for x in line.strip()])
 

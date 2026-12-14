@@ -1,10 +1,10 @@
 from pathlib import Path
 
-from sol11_pt1 import count_paths, build_oriented_graph
+from pt1 import count_paths, build_oriented_graph
 
 # Process input
 devices: dict[str, list[str]] = {}
-with (Path(__file__).resolve().parents[1] / "inputs" / "p11.txt").open() as f:
+with (Path(__file__).resolve().parents[2] / "inputs" / "p11.txt").open() as f:
     for line in f:
         line = line.strip()
         devices[line.split(":")[0]] = [

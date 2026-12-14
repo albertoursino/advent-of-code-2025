@@ -63,7 +63,7 @@ def count_paths(starting_node: Node, target_node: Node) -> int:
 def main():
     # Process input
     devices: dict[str, list[str]] = {}
-    with (Path(__file__).resolve().parents[1] / "inputs" / "p11.txt").open() as f:
+    with (Path(__file__).resolve().parents[2] / "inputs" / "p11.txt").open() as f:
         for line in f:
             line = line.strip()
             devices[line.split(":")[0]] = [

@@ -4,7 +4,7 @@ from pulp import LpProblem, LpVariable, LpMinimize, LpStatus, lpSum
 
 # Process input
 machines: list[set[str]] = []
-with (Path(__file__).resolve().parents[1] / "inputs" / "p10.txt").open() as f:
+with (Path(__file__).resolve().parents[2] / "inputs" / "p10.txt").open() as f:
     for line in f:
         sl = line.strip()
         sls = sl.split(" ")
@@ -16,15 +16,15 @@ with (Path(__file__).resolve().parents[1] / "inputs" / "p10.txt").open() as f:
                 state = [x for x in e[1 : len(e) - 1]]
             elif "(" in e:
                 for x in e.split(" "):
-                    buttons.append([int(x) for x in e[1 : len(e) - 1].split(",")])
-            elif "{" in e:
-                joltages = [int(x) for x in e[1 : len(e) - 1].split(",")]
+                    buttons.append([int(x) for x in e[1 : len(e) - 1] if x != ","])
+            else:
+                joltages = [x for x in e[1 : len(e) - 1] if x != ","]
         machines.append((state, buttons, joltages))
 
 result = 0
 
 for m in machines:
-    final_state = m[2]
+    final_state = m[0]
     buttons = m[1]
 
     # Define the integer linear programming problem
@@ -38,6 +38,12 @@ for m in machines:
     # Define the objective of the ILP problem
     problem += lpSum(variables), "Minimize Total Presses"
 
+    # Define k_i variables *before* the constraint loop (one for each state)
+    k_variables = []
+    for i in range(len(final_state)):
+        # k_i must be a non-negative integer (it counts pairs of presses)
+        k_variables.append(LpVariable(f"k_{i}", cat="Integer", lowBound=0))
+
     # Create the system equations
     for i, s in enumerate(final_state):
         coefs = []
@@ -45,7 +51,12 @@ for m in machines:
             if i in b:  # if the jth-button switches the state at i
                 coefs.append(variables[j])
 
-        problem += lpSum(coefs) == int(s), f"Constraint_Eq{i}"
+        k_i = k_variables[i]
+
+        if s == ".":
+            problem += lpSum(coefs) == k_i * 2, f"Constraint_Eq{i}_Even"
+        else:
+            problem += lpSum(coefs) == k_i * 2 + 1, f"Constraint_Eq{i}_Odd"
 
     # print("--- Generated ILP Problem ---")
     # print(problem)
@@ -69,6 +80,5 @@ for m in machines:
         # # If all press counts are 0, the initial state was already the final state
         # if all(var.varValue == 0 or var.varValue is None for var in variables):
         #     print("All button press counts are zero. The initial state already matches the final state.")
-
 
 print(int(result))

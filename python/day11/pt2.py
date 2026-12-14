@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from pt1 import count_paths, build_oriented_graph
+from pt1 import build_oriented_graph, count_paths
 
 # Process input
 devices: dict[str, list[str]] = {}

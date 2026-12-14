@@ -1,6 +1,5 @@
 from pathlib import Path
 
-
 ranges = []
 ids = []
 with (Path(__file__).resolve().parents[2] / "inputs" / "p5.txt").open() as f:

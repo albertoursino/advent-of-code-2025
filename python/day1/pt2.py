@@ -2,7 +2,6 @@ from pathlib import Path
 
 from utils import pass_from_zero
 
-
 password = 0
 actual_number = 50
 with (Path(__file__).resolve().parents[2] / "inputs" / "p1.txt").open() as file:

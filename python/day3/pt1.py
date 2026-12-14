@@ -1,6 +1,5 @@
 from pathlib import Path
 
-
 result = 0
 with (Path(__file__).resolve().parents[2] / "inputs" / "p3.txt").open() as file:
     for line in file:
@@ -22,8 +21,7 @@ with (Path(__file__).resolve().parents[2] / "inputs" / "p3.txt").open() as file:
                 if found:
                     joltage = int(str(i) + str(n))
                     print(f"checking joltage {joltage}, calculate with {n} and {i}")
-                    if joltage > max_j:
-                        max_j = joltage
+                    max_j = max(max_j, joltage)
 
             if found:
                 print(f"max_j for line {line} is {max_j}\n")

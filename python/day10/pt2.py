@@ -1,9 +1,9 @@
 from pathlib import Path
 
-from pulp import LpProblem, LpVariable, LpMinimize, LpStatus, lpSum
+from pulp import LpMinimize, LpProblem, LpStatus, LpVariable, lpSum
 
 # Process input
-machines: list[set[str]] = []
+machines: list[tuple[list[str], list[list[int]], list[int]]] = []
 with (Path(__file__).resolve().parents[2] / "inputs" / "p10.txt").open() as f:
     for line in f:
         sl = line.strip()
@@ -21,7 +21,7 @@ with (Path(__file__).resolve().parents[2] / "inputs" / "p10.txt").open() as f:
                 joltages = [int(x) for x in e[1 : len(e) - 1].split(",")]
         machines.append((state, buttons, joltages))
 
-result = 0
+result = 0.0
 
 for m in machines:
     final_state = m[2]
@@ -59,6 +59,8 @@ for m in machines:
         for j, var in enumerate(variables):
             # The .varValue attribute holds the numerical result
             press_count = var.varValue
+            if press_count is None:
+                raise RuntimeError(f"Optimal solution has no value for {var.name}.")
 
             result += press_count
 

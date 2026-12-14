@@ -3,3 +3,7 @@ name = "advent-of-code-2025"
 version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = ["pulp>=3.3,<4", "tqdm>=4.67.1"]
+
+[[tool.mypy.overrides]]
+module = ["pulp.*", "tqdm.*"]
+follow_untyped_imports = true

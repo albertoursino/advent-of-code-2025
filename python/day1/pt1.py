@@ -1,6 +1,5 @@
 from pathlib import Path
 
-
 password = 0
 actual_number = 50
 with (Path(__file__).resolve().parents[2] / "inputs" / "p1.txt").open() as file:

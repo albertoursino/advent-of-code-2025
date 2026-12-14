@@ -3,11 +3,11 @@ from pathlib import Path
 
 class Node:
     def __init__(
-        self, name: str, childs: set["Node"] = None, parents: set["Node"] = None
-    ):
+        self, name: str, childs: set["Node"] | None = None, parents: set["Node"] | None = None
+    ) -> None:
         self.name = name
-        self.childs: set["Node"] = childs if childs is not None else set()
-        self.parents: set["Node"] = parents if parents is not None else set()
+        self.childs: set[Node] = childs if childs is not None else set()
+        self.parents: set[Node] = parents if parents is not None else set()
 
 
 def build_oriented_graph(devices: dict) -> dict[str, Node]:
@@ -24,7 +24,7 @@ def build_oriented_graph(devices: dict) -> dict[str, Node]:
         # Create children nodes if they don't exist
         for c_name in child_names:
             if c_name not in nodes:
-                child_node = Node(name=c_name, parents=set([device_node]))
+                child_node = Node(name=c_name, parents={device_node})
                 nodes[c_name] = child_node
             else:
                 nodes[c_name].parents.add(device_node)
@@ -39,9 +39,10 @@ def count_paths(starting_node: Node, target_node: Node) -> int:
 
     It uses the technique of memoization."""
 
-    memo = {}
+    memo: dict[Node, int] = {}
 
-    def execute(starting_node: Node, target_node: Node):
+    def execute(starting_node: Node, target_node: Node) -> int:
+        """Count paths to the target, reusing cached counts for visited nodes."""
         if starting_node is target_node:
             return 1
         elif starting_node in memo:

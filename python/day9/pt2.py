@@ -1,9 +1,8 @@
-from pathlib import Path
 import bisect
-
-from tqdm import tqdm
+from pathlib import Path
 
 from pt1 import calculate_area
+from tqdm import tqdm
 
 tiles: list[str] = []
 with (Path(__file__).resolve().parents[2] / "inputs" / "p9.txt").open() as f:
@@ -50,7 +49,7 @@ for b in boundary_cells:
 print("Finding left-most boundaries...")
 left_boundary: dict[int, int] = {}  # row -> col
 
-sorted_boundary = list(sorted(boundary_cells, key=lambda x: (x[1], x[0])))
+sorted_boundary = sorted(boundary_cells, key=lambda x: (x[1], x[0]))
 prev_cell = sorted_boundary[0]
 left_boundary[prev_cell[1]] = prev_cell[0]
 for i in range(1, len(sorted_boundary)):
@@ -63,7 +62,7 @@ for i in range(1, len(sorted_boundary)):
 print("Finding right-most boundaries...")
 right_boundary: dict[int, int] = {}  # row -> col
 
-sorted_boundary_right = list(sorted(boundary_cells, key=lambda x: (x[1], -x[0])))
+sorted_boundary_right = sorted(boundary_cells, key=lambda x: (x[1], -x[0]))
 prev_cell = sorted_boundary_right[0]
 right_boundary[prev_cell[1]] = prev_cell[0]
 for i in range(1, len(sorted_boundary_right)):
@@ -85,16 +84,15 @@ for row in left_boundary:
             else:
                 walls_in_row[row].append(col)
 
-for row in walls_in_row:
-    walls_in_row[row] = sorted(walls_in_row[row])
+for columns in walls_in_row.values():
+    columns.sort()
 
 
 print("Analyzing pair of walls cells...")
 # Analyse pair of wall cells
-wall_cell_pairs: dict[tuple[int, int], int] = {}
-for row in walls_in_row:
+wall_cell_pairs: dict[tuple[tuple[int, int], tuple[int, int]], int] = {}
+for row, walls_in_this_row in walls_in_row.items():
     inside = True
-    walls_in_this_row = walls_in_row[row]
 
     prev_wall_col = walls_in_this_row[0]
     for i in range(1, len(walls_in_this_row)):

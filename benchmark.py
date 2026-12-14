@@ -7,14 +7,13 @@ from time import perf_counter
 
 
 def main() -> int:
-    """Time each available part and return nonzero if any solution fails."""
+    """AI generated.
+
+    Time each available part and return nonzero if any solution fails.
+    """
     root = Path(__file__).resolve().parent
     solution_dir = root / "python"
-    days = sorted(
-        int(day.name[3:])
-        for day in solution_dir.glob("day*")
-        if day.is_dir() and day.name[3:].isdigit()
-    )
+    days = sorted(int(day.name[3:]) for day in solution_dir.glob("day*") if day.is_dir() and day.name[3:].isdigit())
     print("| Day | Part 1 | Part 2 |")
     print("| --- | ---: | ---: |")
 
@@ -41,18 +40,14 @@ def main() -> int:
                 failed = True
                 timings.append("Failed")
                 print(
-                    f"{script.relative_to(root)} exited with status "
-                    f"{result.returncode}:\n{result.stderr.rstrip()}",
+                    f"{script.relative_to(root)} exited with status {result.returncode}:\n{result.stderr.rstrip()}",
                     file=sys.stderr,
                 )
             elif elapsed < 0.1:
                 timings.append(f"{elapsed * 1000:.3f} ms")
             else:
                 timings.append(f"{elapsed:.3f} s")
-        print(
-            f"| [{day}](https://adventofcode.com/2025/day/{day}) | "
-            f"{timings[0]} | {timings[1]} |"
-        )
+        print(f"| [{day}](https://adventofcode.com/2025/day/{day}) | {timings[0]} | {timings[1]} |")
 
     return int(failed)
 

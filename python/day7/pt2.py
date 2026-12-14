@@ -7,7 +7,7 @@ with (Path(__file__).resolve().parents[2] / "inputs" / "p7.txt").open() as f:
 
 initial_splitter = rows[0].index("S")
 
-visited = {}  # (splitter_col, idx_rows_below) -> paths_count
+visited: dict[tuple[int, int], int] = {}  # (splitter_col, idx_rows_below) -> paths_count
 
 
 def count_paths(splitter_col: int, idx_rows_below: int) -> int:

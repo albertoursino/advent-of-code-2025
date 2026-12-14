@@ -6,8 +6,6 @@ Run `uv run python python/day1/pt1.py` from the repository root, replacing the d
 
 Put each puzzle input in `inputs/pN.txt`, where `N` is the day number. Example files use `inputs/pN_example.txt` (and `inputs/pN_example2.txt` when there is a second example). The `inputs/` directory is local and is not tracked by Git.
 
-Day 4 part 1 reads `inputs/p5.txt`, and day 7 part 1 reads `inputs/p7_example.txt`.
-
 ## Python runtimes
 
 Run `uv run benchmark.py` from the repository root to generate a Markdown table with one row per day and a timing for each available part. Times are single-run wall-clock measurements, including Python startup and input loading.

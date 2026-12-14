@@ -1,5 +1,5 @@
-from pathlib import Path
 import math
+from pathlib import Path
 
 
 def compute_euclidean_distance(x1, y1, z1, x2, y2, z2) -> float:
@@ -19,11 +19,13 @@ def merge_circuits(box1_idx: int, box2_idx: int, circuits: list[set[int]]) -> bo
         if box2_idx in circuit:
             circuit2 = circuit
 
-    if circuit1 != circuit2:
-        circuit1.update(circuit2)
-        circuits.remove(circuit2)
-        return True
-    return False
+    if circuit1 == circuit2:
+        return False
+    if circuit1 is None or circuit2 is None:
+        raise ValueError("Both boxes must belong to a circuit before merging.")
+    circuit1.update(circuit2)
+    circuits.remove(circuit2)
+    return True
 
 
 def check_if_in_circuits(box_index: int, circuits: list[set[int]]) -> bool:
@@ -80,7 +82,7 @@ def main():
                     break
 
         else:
-            circuits.append(set([next_pair[0], next_pair[1]]))
+            circuits.append({next_pair[0], next_pair[1]})
 
         i += 1
 

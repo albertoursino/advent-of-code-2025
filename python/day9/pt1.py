@@ -1,7 +1,7 @@
 from pathlib import Path
 
 
-def calculate_area(c1, c2) -> float:
+def calculate_area(c1: tuple[int, ...], c2: tuple[int, ...]) -> int:
     """Givens the coordinates of two corners of a rectangle, calculates its area."""
     width = abs(c2[0] - c1[0]) + 1
     height = abs(c2[1] - c1[1]) + 1
@@ -22,8 +22,7 @@ def main():
             c1 = tuple(int(coord) for coord in tile.split(","))
             c2 = tuple(int(coord) for coord in tiles[j].split(","))
             area = calculate_area(c1, c2)
-            if area > max_area:
-                max_area = area
+            max_area = max(max_area, area)
 
     print(max_area)
 

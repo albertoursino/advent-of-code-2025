@@ -8,7 +8,7 @@ with (Path(__file__).resolve().parents[2] / "inputs" / "p6.txt").open() as f:
 last_row = content[-1]
 content.pop(-1)
 
-math_problems_info = []
+math_problems_info: list[tuple[int, str | None]] = []
 counting = False
 last_e = None
 i = 0
@@ -27,7 +27,7 @@ math_problems_info.append((i, last_e))
 
 # print(f"{math_problems_info=}")
 
-math_problems = {}
+math_problems: dict[int, list[list[str]]] = {}
 
 for row in content:
     # print(f"Processing row: {row}")
@@ -44,13 +44,13 @@ for row in content:
 
 result = 0
 
-for key in math_problems:
+for key, columns in math_problems.items():
     op = math_problems_info[key][1]
     nums = []
-    i = len(math_problems[key][0])
+    i = len(columns[0])
     while i > 0:
         num = ""
-        for l in math_problems[key]:
+        for l in columns:
             num += l[i - 1]
         i -= 1
         nums.append(int(num))

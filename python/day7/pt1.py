@@ -6,13 +6,13 @@ with input_path.open() as f:
     for line in f:
         rows.append(line.strip())
 
-latest_beans = set([rows[0].index("S")])
+latest_beans = {rows[0].index("S")}
 
 splits = 0
 i = 1
 while i < len(rows):
     new_beans = latest_beans.copy()
-    for idx in list(latest_beans):
+    for idx in latest_beans:
         if rows[i][idx] == "^":
             new_beans.remove(idx)
             new_beans.add(idx - 1)

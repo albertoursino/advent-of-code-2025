@@ -1,6 +1,5 @@
 from pathlib import Path
 
-
 with (Path(__file__).resolve().parents[2] / "inputs" / "p2.txt").open() as file:
     content = file.read()
 

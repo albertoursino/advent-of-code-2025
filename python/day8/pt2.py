@@ -52,12 +52,15 @@ while distance_values_sorted:
                 break
 
     else:  # neither box is in a circuit, create a new one
-        circuits.append(set([next_pair[0], next_pair[1]]))
+        circuits.append({next_pair[0], next_pair[1]})
         merged_circuits = True
 
     if len(circuits[0]) == len(boxes) and merged_circuits:  # all boxes are now connected
         last_significant_pair = next_pair
         break
 
+
+if last_significant_pair is None:
+    raise ValueError("No pair connects all boxes into a single circuit.")
 
 print(int(boxes[last_significant_pair[0]].split(",")[0]) * int(boxes[last_significant_pair[1]].split(",")[0]))

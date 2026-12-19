@@ -25,3 +25,4 @@ Run `uv run benchmark.py` from the repository root to generate a Markdown table 
 | 9 | [Movie Theater](https://adventofcode.com/2025/day/9) | 0.161 s | 62.238 s |
 | 10 | [Factory](https://adventofcode.com/2025/day/10) | 18.766 s | 8.624 s |
 | 11 | [Reactor](https://adventofcode.com/2025/day/11) | 32.701 ms | 34.107 ms |
+| 12 | [Christmas Tree Farm](https://adventofcode.com/2025/day/12) | - | 0.117 s |
